@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gas Gangrene Quiz</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #000000, #434343);
+    color: white;
+    text-align: center;
+}
+.container {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    margin: 50px auto;
+    width: 80%;
+    border-radius: 10px;
+}
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.correct { background-color: green; }
+.wrong { background-color: red; }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Gas Gangrene Quiz</h2>
+    <div id="question"></div>
+    <div id="options"></div>
+    <h3 id="result"></h3>
+    <button onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+const quiz = [
+    {
+        q: "Ideal specimen for diagnosis?",
+        options: ["Swab", "Serum", "Necrotic tissue", "Urine"],
+        answer: 2
+    },
+    {
+        q: "Transport medium?",
+        options: ["MacConkey", "RCM broth", "NA", "SDA"],
+        answer: 1
+    },
+    {
+        q: "Gram stain appearance?",
+        options: ["Gram - cocci", "Gram + cocci", "Boxcar bacilli", "Spiral"],
+        answer: 2
+    }
+];
+
+let index = 0;
+let score = 0;
+
+function loadQuestion() {
+    document.getElementById("result").innerText = "";
+    const q = quiz[index];
+    document.getElementById("question").innerText = q.q;
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    q.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.innerText = opt;
+        btn.onclick = () => checkAnswer(i);
+        optionsDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer(i) {
+    const correct = quiz[index].answer;
+    if (i === correct) {
+        score++;
+        document.getElementById("result").innerText = "Well done Surya! ✅";
+    } else {
+        document.getElementById("result").innerText = "Wrong answer ❌";
+    }
+}
+
+function nextQuestion() {
+    index++;
+    if (index < quiz.length) {
+        loadQuestion();
+    } else {
+        document.querySelector(".container").innerHTML = `<h2>Your Score: ${score}/${quiz.length}</h2>`;
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
